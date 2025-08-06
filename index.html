@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Water Awareness Project</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: sans-serif;
+  background: linear-gradient(to right, #F9FCFF, #94C7F7);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  background-color: #94C7F7;
+  color: #002B40;
+  padding: 1rem;
+}
+
+.top-bar img {
+  width: 80px;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.top-bar .info {
+  line-height: 1.4;
+}
+
+.header {
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  background-color: #B9DCFA;
+  color: #002B40;
+}
+
+.buttons {
+  text-align: center;
+  background-color: #F0F8FF;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+.buttons button {
+  margin: 0.5rem;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #D6EBFF;
+  color: #002B40;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  background-color: #B9DCFA;
+}
+
+#content {
+  max-width: 900px;
+  margin: 1rem auto;
+  background-color: rgba(255, 255, 255, 0.97);
+  padding: 2rem;
+  border-radius: 10px;
+  color: #002B40;
+}
+
+a {
+  color: #0066A1;
+}
+
+a:hover {
+  color: #004466;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #B9DCFA;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #94C7F7;
+  color: #002B40;
+}
+
+.table-controls {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.nav-btn {
+  margin: 0 0.5rem;
+  padding: 8px 15px;
+  background-color: #D6EBFF;
+  color: #002B40;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background-color: #B9DCFA;
+}
+
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.member-card {
+  position: relative;
+  background-color: #F0F8FF;
+  color: #002B40;
+  padding: 1rem;
+  border-radius: 10px;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.member-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.member-initials {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 10px;
+  background-color: #B9DCFA;
+  color: #002B40;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+  transition: background-color 0.3s;
+}
+
+.member-card:hover .member-initials {
+  background-color: #94C7F7;
+}
+
+#content .abstract-paragraph {
+  text-align: justify;
+  line-height: 1.6;
+}
+
+  </style>  
+</head>
+<body>
+  <div class="top-bar">
+    <img src="https://yamunika302.github.io/csp-1/logo.jpg" alt="College Logo" />
+    <div class="info">
+      <strong>GEETHANJALI INSTITUTE OF SCIENCE AND TECHNOLOGY</strong><br/>
+      A unit of USHODAYA EDUCATIONAL SOCIETY<br/>
+      Approved by AICTE, New Delhi & Affiliated to JNTUA, Ananthapuram<br/>
+      NAAC 'A' Grade | ISO 9001:2015 | Recognized under Sec. 2(f) & 12(B) of UGC Act, 1956<br/>
+      3rd Mile, Bombay Highway, Gangavaram(V), Kovur(M), SPSR Nellore(Dt) – 524137
+    </div>
+  </div>
+
+  <div class="header">Community Service Project - Water Awareness</div>
+
+  <div class="buttons">
+    <button onclick="loadTab('home')">Home</button>
+    <button onclick="loadTab('team')">Team Members</button>
+    <button onclick="loadTab('introduction')">Introduction</button>
+    <button onclick="loadTab('abstract')">Abstract</button>
+    <button onclick="loadTab('activity')">Activity Log</button>
+    <button onclick="loadTab('survey')">Survey Data</button>
+    <button onclick="loadTab('conclusion')">Conclusion</button>
+    <button onclick="loadTab('photos')">Survey Photos</button>
+    <button onclick="loadTab('questionnaire')">Contact Us</button>
+  </div>
+
+  <div id="content"></div>
+
+  <script>
+    const activityData = [
+      [["Day 1", "Visited Ranganayakulapeta and selected survey area"], ["Day 2", "Conducted door-to-door interactions"], ["Day 3", "Explained health risks from water pollution"], ["Day 4", "Distributed feedback forms and collected responses"], ["Day 5", "Awareness on clean water practices and sanitation"], ["Day 6", "Follow-up interactions with residents for feedback"], ["Day 7", "Compiled data and submitted report to Sachivalayam"]],
+      [["Day 1", "Visited Santhapeta, surveyed drainage issues"], ["Day 2", "Educated families on water safety"], ["Day 3", "Explained impact of waste disposal on health"], ["Day 4", "Distributed feedback forms"], ["Day 5", "Collected and analyzed responses"], ["Day 6", "Submitted findings to Sachivalayam"], ["Day 7", "Planned next area's visit"]],
+      [["Day 1", "Survey in Mulapeta"], ["Day 2", "Door-to-door awareness on water waste"], ["Day 3", "Observed sewer overflows and stagnant water"], ["Day 4", "Educated residents on reporting issues"], ["Day 5", "Feedback form collection"], ["Day 6", "Data compilation"], ["Day 7", "Reported issues to officials"]],
+      [["Day 1", "Revisited Ranganayakulapeta for black water issue"], ["Day 2", "Documented visual samples of water"], ["Day 3", "Educated about waterborne diseases"], ["Day 4", "Awareness on water filtration and hygiene"], ["Day 5", "Feedback collection"], ["Day 6", "Report drafted"], ["Day 7", "Submitted to Sachivalayam"]],
+      [["Day 1", "Prepared pH paper test materials for Santhapeta"], ["Day 2", "Tested household water (yellowish green)"], ["Day 3", "Explained results to families"], ["Day 4", "Noted health complaints (stomach pain, tiredness)"], ["Day 5", "Shared simple filtration tips"], ["Day 6", "Revisited for confirmation"], ["Day 7", "Submitted report"]],
+      [["Day 1", "Prepared for pH testing in Mulapeta"], ["Day 2", "Conducted tests (pale green/yellow)"], ["Day 3", "Noted visible water contamination"], ["Day 4", "Educated on boiling and filtering"], ["Day 5", "Recorded resident suggestions"], ["Day 6", "Finalized report with visuals"], ["Day 7", "Reported to officials"]]
+    ];
+
+    let currentWeek = 0;
+
+    function generateTable(index) {
+      const rows = activityData[index].map(([day, activity]) => `<tr><td>${day}</td><td>${activity}</td></tr>`).join('');
+      const prevBtn = index > 0 ? `<button class='nav-btn' onclick='navigateWeek(${index - 1})'>Previous</button>` : '';
+      const nextBtn = index < activityData.length - 1 ? `<button class='nav-btn' onclick='navigateWeek(${index + 1})'>Next</button>` : '';
+      return `<table><tr><th>Day</th><th>Activity</th></tr>${rows}</table><div class='table-controls'>${prevBtn}${nextBtn}</div>`;
+    }
+
+    function navigateWeek(index) {
+      currentWeek = index;
+      const content = `<h2>Activity Log – Week ${index + 1}</h2>` + generateTable(index);
+      updateContent(content);
+    }
+
+    function updateContent(html) {
+      document.getElementById("content").innerHTML = html;
+    }
+
+    function loadTab(tab) {
+      const content = document.getElementById("content");
+      if (tab === "home") {
+        content.innerHTML = `
+          <img src="https://www.mymathews.com/media/institute_banner/GIST_Banner.JPG" alt="Institute Banner" style="width:100%; max-width:900px; border-radius:10px; margin-bottom: 1rem;" />
+          <h2>Water Awareness Project</h2>
+          <p>Welcome to our Water Awareness Project.</p>
+          <p>Clean water is essential to life. Our mission is to spread awareness about the importance of water conservation and ensure access to clean water for all.</p>
+          <p>We believe that a brighter future starts with small steps: saving water, reducing pollution, and educating communities about sustainable practices. Through this platform, we aim to highlight challenges related to water scarcity and provide resources and solutions for a cleaner tomorrow.</p>
+          <p>Together, let's make every drop count!</p>
+        `;
+      } else if (tab === "introduction") {
+        content.innerHTML = `
+          <h2>Introduction</h2>
+          <p>We are students of Geethanjali Institute of Science and Technology, from the Computer Science and Engineering (CSE) department.</p>
+          <p>As part of our Community Service Project (CSP), we chose Water Pollution Awareness as our domain. Our mission is to highlight the pressing issues related to water pollution and create awareness about its harmful effects on health and the environment.</p>
+          <p>Over several weeks, we conducted detailed surveys in different localities, spoke to residents, documented water-related issues, and educated communities on clean water practices. We also performed pH tests to assess the quality of water in affected areas, collected feedback, and submitted detailed reports to the local Sachivalayam.</p>
+          <p>This project gave us an opportunity to work closely with the community and understand real-world problems while contributing meaningfully to a cleaner, healthier society.</p>
+          <p>We would like to express our heartfelt gratitude to our beloved guide <strong>Dr. Sindhuri Nasina, Associate Professor, Ph.D</strong>, who supported us throughout this journey. Her valuable insights, continuous encouragement, and mentorship played a crucial role in the successful completion of our project.</p>
+          <p><strong>Thank you!</strong></p>
+        `;
+      } else if (tab === "abstract") {
+        content.innerHTML = `
+          <h2>Abstract</h2>
+          <p class="abstract-paragraph">Water pollution is a growing problem in areas like Ranganayakula Peta, Santhapeta and Mulapeta. In these localities, water sources such as canals, drains, and small ponds are getting polluted due to improper waste disposal, drainage leakage, and dumping of garbage. People living in these areas often use this water for daily needs, and polluted water is causing health problems like skin infections and stomach issues. The main causes of pollution here are household waste, plastic dumping, and sewage water mixing into fresh water sources. In this project, we studied the local water pollution problems and interacted with residents to understand their difficulties. Our goal is to spread awareness about water cleanliness and suggest solutions like proper drainage systems, avoiding plastic usage, and keeping surroundings clean. By taking small steps together, we can protect water and health in our communities.</p>
+        `;
+      } else if (tab === "survey") {
+        content.innerHTML = `
+          <section id="survey-data" style="font-family:Arial, sans-serif; max-width:700px; margin:auto; line-height:1.6; color:#333;">
+      <h2 style="text-align:center; color:#007399;">Survey Data Summary</h2>
+
+      <h3>Introduction to Water Pollution</h3>
+      <p class="introduction-paragraph">Water pollution contaminates water bodies and poses serious health risks. Our project in Ranganayakulapeta, Santhapeta, and Mulapeta focused on raising awareness, testing water quality, and educating residents on clean water practices.</p>
+
+      <h3>Causes of Water Pollution</h3>
+      <ul>
+        <li>Open sewage and drainage mixing with freshwater</li>
+        <li>Garbage dumping near water sources</li>
+        <li>Leaking taps causing wastage and contamination</li>
+        <li>Poor drainage maintenance and stagnant water</li>
+        <li>Lack of public awareness and filtration at home</li>
+      </ul>
+
+      <h3>Effects of Water Pollution</h3>
+      <ul>
+        <li>Waterborne diseases like diarrhea, typhoid, and skin allergies</li>
+        <li>Increased mosquito breeding leading to dengue risk</li>
+        <li>Community distrust due to foul-smelling and discolored water</li>
+      </ul>
+
+      <h3>Precautions to Prevent Water Pollution</h3>
+      <ul>
+        <li>Proper waste disposal, avoiding dumping near drains</li>
+        <li>Repair leaking taps promptly</li>
+        <li>Store water in clean, covered containers</li>
+        <li>Boil or filter water before drinking</li>
+        <li>Practice waste segregation and hygiene</li>
+      </ul>
+
+      <h3>Safety Measures Implemented</h3>
+      <ul>
+        <li>Community awareness sessions with visual aids</li>
+        <li>pH testing revealed mildly acidic/basic water (pH 5-6 and 8)</li>
+        <li>Resident feedback collected and shared with local officials</li>
+        <li>Follow-up visits to ensure sustained awareness</li>
+      </ul>
+
+      <h3>Conclusion</h3>
+      <p>Our survey highlighted critical water pollution issues and empowered communities with knowledge and tools to improve water safety. Continued cooperation with local authorities is vital for long-term solutions.</p>
+    </section>
+        `;
+      } else if (tab === "conclusion") {
+        content.innerHTML = `
+          <h2 style="text-align: center;color:#007399;">Conclusion</h2>
+    <p style="text-align: justify;">
+      Over six weeks of dedicated fieldwork, our community service project revealed the serious challenges people face due to water pollution in areas like Ranganayakulapeta, Santhapeta, and Mulapeta. From open drainage and waste dumping to the supply of discolored and chemically imbalanced water, the risks to public health were clear. However, what stood out most was the willingness of the community to listen, learn, and change.
+    </p>
+
+    <p style="text-align: justify;">
+      Our team not only identified key issues but also implemented awareness campaigns, conducted pH testing, promoted safe water practices, and submitted detailed feedback to local authorities. The cooperation we received from residents and the positive response from officials affirmed the impact of our efforts.
+    </p>
+
+    <p style="text-align: justify;">
+      This project taught us the value of communication, the importance of proactive environmental responsibility, and we are sincerely grateful for the cooperation of the local residents and the support of the Sachivalayam officials. Their openness and responsiveness enabled us to not only raise awareness but also initiate meaningful change. It was an honor to contribute to a cause that directly impacts public health and wellbeing.
+    </p>
+        `;
+      } else if (tab === "activity") {
+        navigateWeek(0);
+      } else if (tab === "questionnaire") {
+        content.innerHTML = `
+          <div class="form-wrapper" style="max-width: 600px; margin: auto; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.1); overflow: hidden; font-family: 'Google Sans', Arial, sans-serif;">
+      <div class="form-header" style="background-color: #007399; color: white; padding: 30px; text-align: center;">
+        <h1 style="margin: 0; font-size: 28px;">Water Concern Report</h1>
+        <p style="margin-top: 10px; font-size: 16px; ">
+          Your responses will help us report the problems to the appropriate local authorities and raise awareness.
+        </p>
+      </div>
+
+      <div class="form-container" style="background-color: white; padding: 30px;">
+        <form action="https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse" method="POST" target="hidden_iframe" onsubmit="handleFormSubmit(event)">
+          <label for="name" style="font-weight: bold; display: block; margin-top: 20px;">Name</label>
+          <input type="text" name="entry.1234567890" id="name" required placeholder="yourname" style="width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+
+          <label for="email" style="font-weight: bold; display: block; margin-top: 20px;">Email</label>
+          <input type="email" name="entry.0987654321" id="email" required placeholder="yourname@example.com" style="width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+
+
+          <label for="feedback" style="font-weight: bold; display: block; margin-top: 20px;">Your Message</label>
+          <textarea name="entry.1122334455" id="feedback" required placeholder="Writedown your Problems/Questions/Any other what you want to share" rows="6" required style="width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px;"></textarea>
+
+          <input type="submit" value="Submit" style="background-color: #007399; color: white; border: none; margin-top: 20px; cursor: pointer; padding: 10px 20px; border-radius: 6px;" />
+        </form>
+      </div>
+    </div>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+        `;
+      } else if (tab === "photos") {
+        content.innerHTML = `
+          <h2 style="font-family: Arial, sans-serif; color: #333; margin-bottom: 20px;">Survey Photos</h2>
+          <div class="image-grid">
+            <img src="Images/image1.jpg" height="400px" width="400px" alt="Image 1" />
+            <img src="Images/image2.jpg" height="400px" width="400px" alt="Image 2" />
+            <img src="Images/image3.jpg" height="400px" width="400px" alt="Image 3" />
+            <img src="Images/image4.jpg" height="430px" width="400px" alt="Image 4" />
+            <img src="Images/image5.jpg" height="400px" width="400px" alt="Image 5" />
+            <img src="Images/image6.jpg" height="450px" width="400px" alt="Image 6" />
+            <img src="Images/image7.jpg" height="400px" width="400px" alt="Image 7" />
+            <img src="Images/image8.jpg" height="400px" width="400px" alt="Image 8" />
+            <img src="Images/image9.jpg" height="400px" width="400px" alt="Image 9" />
+            <img src="Images/image10.jpg" height="400px" width="400px" alt="Image 10" />
+            <img src="Images/image11.jpg" height="400px" width="400px" alt="Image 11" />
+            <img src="Images/image12.jpg" height="400px" width="400px" alt="Image 12" />
+          </div>
+
+          <style>
+            .image-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 20px;
+            }
+            .image-grid img {
+              width: 100%;
+              max-width: 400px;
+              height: auto;
+              border-radius: 10px;
+              box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+              cursor: pointer;
+            }
+            .image-grid img:hover {
+              transform: scale(1.05);
+              box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            }
+          </style>
+        `;
+      } else if (tab === "team") {
+        content.innerHTML = `
+          <h2>Team Members</h2>
+          <div class="team-grid">
+            <div class="member-card">
+              <div class="member-initials">SKM</div>
+              <strong>Sk. Khadar Munnisa</strong><br>2nd Year, CSE
+            </div>
+            <div class="member-card">
+              <div class="member-initials">SM</div>
+              <strong>Sk. Muskhan</strong><br>2nd Year, CSE
+            </div>
+            <div class="member-card">
+              <div class="member-initials">SS</div>
+              <strong>Sd. Sophiya</strong><br>2nd Year, CSE
+            </div>
+            <div class="member-card">
+              <div class="member-initials">TM</div>
+              <strong>T. Meghana</strong><br>2nd Year, CSE
+            </div>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `<h2>${tab.charAt(0).toUpperCase() + tab.slice(1)}</h2><p>Content for "${tab}" tab goes here.</p>`;
+      }
+    }
+
+    // Load home tab on page load
+    loadTab('home');
+  </script>
+</body>
+</html>
